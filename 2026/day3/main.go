@@ -28,7 +28,7 @@ func main() {
 	}
 
 	fmt.Printf("Answer 1 : %d\n", countSquares(grid))
-	fmt.Printf("Answer 1 : %d\n", countRotatedSquares(grid))
+	fmt.Printf("Answer 2 : %d\n", countRotatedSquares(grid))
 }
 
 func isCornerAndInside(x, y int, grid []string) bool {
@@ -50,8 +50,8 @@ func countRotatedSquares(grid []string) int {
 			if !isCorner(x) {
 				continue
 			}
-			for b := 1; b < n; b++ {
-				for a := 0; a+b < n; a++ {
+			for b := 1; b < n-r; b++ {
+				for a := 0; a < n-c; a++ {
 					if isCornerAndInside(r+b, c+a, grid) &&
 						isCornerAndInside(r+a+b, c+a-b, grid) &&
 						isCornerAndInside(r+a, c-b, grid) {
